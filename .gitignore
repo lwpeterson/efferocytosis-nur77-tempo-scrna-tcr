@@ -1,0 +1,12 @@
+.DS_Store
+.Rhistory
+.RData
+Rplots.pdf
+~$*
+.Rproj.user/
+# GEO staging (data, not code) and large matrices are not committed
+geo_deposit/
+*.h5
+# Files downloaded from GEO (GSE357870) are saved in geo_data/ and are not committed
+geo_data/*
+!geo_data/README.md

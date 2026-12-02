@@ -1,0 +1,9 @@
+cohort,condition,mouse,sample,sample_cells,sample_clonotypes
+Polyclonal,bulk,1,Polyclonal_bulk_1,376,376
+Polyclonal,bulk,2,Polyclonal_bulk_2,292,292
+Polyclonal,bulk,3,Polyclonal_bulk_3,189,189
+Polyclonal,bulk,4,Polyclonal_bulk_4,218,216
+Polyclonal,tempo,1,Polyclonal_tempo_1,1360,1352
+Polyclonal,tempo,2,Polyclonal_tempo_2,948,935
+Polyclonal,tempo,3,Polyclonal_tempo_3,769,766
+Polyclonal,tempo,4,Polyclonal_tempo_4,653,650

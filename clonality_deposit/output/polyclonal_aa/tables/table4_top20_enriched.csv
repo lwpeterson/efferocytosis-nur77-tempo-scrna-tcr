@@ -1,0 +1,2 @@
+clone_id,clonotype,mean_log2fc,FDR_one_tailed,tempo_cells,bulk_cells,pct_bulk_1,pct_bulk_2,pct_bulk_3,pct_bulk_4,pct_tempo_1,pct_tempo_2,pct_tempo_3,pct_tempo_4
+C001,TRAV7D-4|TRAJ30|CAASLNAYKVIF + TRBV13-1|TRBJ2-5|CASSDAGGADTQYF,-0.688109857800914,0.19550110947788527,10,0,0,0,0,0,0,1.0548523206751055,0,0

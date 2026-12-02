@@ -1,0 +1,16 @@
+run_type,cr_status,in_wt_max_umi,in_wt_cr,same_hashtag,barcodes
+bulk,CR multiple calls,FALSE,FALSE,FALSE,135
+bulk,CR multiple calls,FALSE,FALSE,TRUE,352
+bulk,CR multiple calls,TRUE,FALSE,FALSE,387
+bulk,CR multiple calls,TRUE,FALSE,TRUE,116
+bulk,CR single call,FALSE,FALSE,FALSE,1
+bulk,CR single call,FALSE,FALSE,TRUE,5912
+bulk,CR single call,FALSE,TRUE,FALSE,7
+bulk,CR single call,TRUE,FALSE,FALSE,1
+bulk,CR single call,TRUE,TRUE,TRUE,5496
+bulk,no CR call,FALSE,FALSE,NA,194
+bulk,no CR call,TRUE,FALSE,NA,169
+tempo,CR multiple calls,TRUE,FALSE,FALSE,169
+tempo,CR multiple calls,TRUE,FALSE,TRUE,235
+tempo,CR single call,TRUE,TRUE,TRUE,6580
+tempo,no CR call,TRUE,FALSE,NA,360

@@ -1,0 +1,9 @@
+cohort,condition,mouse,sample,sample_cells,sample_clonotypes
+Tclib,bulk,10,Tclib_bulk_10,433,333
+Tclib,bulk,11,Tclib_bulk_11,254,209
+Tclib,bulk,12,Tclib_bulk_12,404,324
+Tclib,bulk,13,Tclib_bulk_13,416,297
+Tclib,tempo,10,Tclib_tempo_10,280,226
+Tclib,tempo,11,Tclib_tempo_11,183,148
+Tclib,tempo,12,Tclib_tempo_12,83,75
+Tclib,tempo,13,Tclib_tempo_13,250,188
