@@ -1,4 +1,4 @@
-abstract: 'Code, derived inputs and results for single-cell RNA and TCR sequencing of CD4+ T cells responding to efferocytosis, identified with the Nur77-Tempo-blue reporter. The package contains the Cell Ranger-based processing and cell-type annotation of the 10x scRNA-seq data (hashtag-demultiplexed samples), the TCR clonality analysis of reporter-positive and bulk CD4+ T cells, and the scripts and outputs for Fig. 4 and Extended Data Figs. 4-5 of "Efferocytosis supplies homeostatic self-antigens that tickle the regulatory T cell repertoire". Raw sequencing data and Cell Ranger outputs are in GEO (GSE357870).'
+abstract: 'Code and derived data for single-cell RNA and TCR sequencing of efferocytosis-responsive (Nur77-Tempo) CD4+ T cells: cell-state analysis and clonotype enrichment. Companion to 'Efferocytosis supplies homeostatic self-antigens that tickle the regulatory T cell repertoire'. Data: GEO GSE357870.'
 authors:
 - affiliation: Washington University School of Medicine
   family-names: Peterson
