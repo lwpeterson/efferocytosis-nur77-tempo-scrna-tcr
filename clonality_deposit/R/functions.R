@@ -25,7 +25,7 @@ read_clone_counts <- function(input_dir, cohort, require_trb) {
     distinct()
   keys <- chains |>
     group_by(run_type, barcode, chain) |>
-    summarise(k = paste(sort(unique(paste(v_gene, j_gene, cdr3, sep = "|"))), collapse = ";"),
+    summarise(k = paste(sort(unique(paste(v_gene, j_gene, cdr3, sep = "|")), method = "radix"), collapse = ";"),
               .groups = "drop") |>
     pivot_wider(names_from = chain, values_from = k)
   for (ch in c("TRA", "TRB")) if (!ch %in% names(keys)) keys[[ch]] <- NA_character_
@@ -117,7 +117,8 @@ enrich_table <- function(clones, totals) {
   wide$neglog10_FDR_one_tailed <- -log10(wide$FDR_one_tailed)
 
   wide |>
-    arrange(is.na(FDR_one_tailed), FDR_one_tailed, dplyr::desc(mean_log2fc)) |>
+    # clonotype is the final tie-break (byte order, .locale = "C") so that the row order and clone_id do not depend on the machine's locale
+    arrange(is.na(FDR_one_tailed), FDR_one_tailed, dplyr::desc(mean_log2fc), clonotype, .locale = "C") |>
     mutate(clone_id = sprintf("C%03d", row_number())) |>
     dplyr::select(clone_id, clonotype, testable, tempo_cells, bulk_cells, n_tempo_mice, n_bulk_mice,
            mean_log2fc, p_one_tailed, FDR_one_tailed, neglog10_FDR_one_tailed, starts_with("pct_"))
