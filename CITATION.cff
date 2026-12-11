@@ -1,0 +1,15 @@
+abstract: <p>initial copy for deposition</p>
+authors:
+- affiliation: Washington University School of Medicine
+  family-names: Peterson
+  given-names: Lance W
+cff-version: 1.2.0
+date-released: '2026-12-11'
+doi: 10.5281/zenodo.25080550
+license:
+- cc-by-4.0
+message: If you use this software, please cite it using the metadata from this file.
+repository-code: https://doi.org/10.5281/zenodo.25080550
+title: 'lwpeterson/efferocytosis-nur77-tempo-scrna-tcr: v1.0.0-submission'
+type: software
+version: v1.0.0
