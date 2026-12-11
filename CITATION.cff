@@ -6,8 +6,7 @@ authors:
 cff-version: 1.2.0
 date-released: '2026-12-11'
 doi: 10.5281/zenodo.25080550
-license:
-- mit
+license: MIT
 message: If you use this software, please cite it using the metadata from this file.
 repository-code: https://github.com/lwpeterson/efferocytosis-nur77-tempo-scrna-tcr
 title: 'lwpeterson/efferocytosis-nur77-tempo-scrna-tcr: v1.0.1-submission'
