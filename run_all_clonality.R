@@ -72,13 +72,21 @@ dep <- list.files(DEPOSITED_DIR, pattern = "\\.csv$", recursive = TRUE)
 dep <- dep[!dep %in% "file_index.csv"]
 cmp <- do.call(rbind, lapply(dep, function(f) {
   a <- file.path(DEPOSITED_DIR, f); b <- file.path(RESULTS_DIR, f)
-  if (!file.exists(b)) return(data.frame(file = f, status = "not regenerated"))
-  if (unname(tools::md5sum(a)) == unname(tools::md5sum(b))) return(data.frame(file = f, status = "identical"))
+  if (!file.exists(b)) return(data.frame(file = f, status = "not regenerated", detail = ""))
+  if (unname(tools::md5sum(a)) == unname(tools::md5sum(b))) return(data.frame(file = f, status = "identical", detail = ""))
   ra <- suppressMessages(readr::read_csv(a, col_types = readr::cols(.default = "c"), progress = FALSE)); rb <- suppressMessages(readr::read_csv(b, col_types = readr::cols(.default = "c"), progress = FALSE))
-  same <- identical(dim(ra), dim(rb)) && identical(names(ra), names(rb)) && all(vapply(seq_along(ra), function(i) {
-    x <- ra[[i]]; y <- rb[[i]]; nx <- suppressWarnings(as.numeric(x)); ny <- suppressWarnings(as.numeric(y))
-    if (identical(x, y)) TRUE else if (identical(is.na(nx), is.na(x)) && identical(is.na(ny), is.na(y))) isTRUE(all.equal(nx, ny, tolerance = 1e-8)) else FALSE }, logical(1)))
-  data.frame(file = f, status = if (same) "equal (numeric tolerance 1e-8)" else "DIFFERENT")
+  if (!identical(dim(ra), dim(rb)) || !identical(names(ra), names(rb)))
+    return(data.frame(file = f, status = "DIFFERENT", detail = paste0("shape deposited ", paste(dim(ra), collapse = "x"), " vs new ", paste(dim(rb), collapse = "x"))))
+  detail <- character(); same <- TRUE
+  for (i in seq_along(ra)) {
+    x <- ra[[i]]; y <- rb[[i]]; if (identical(x, y)) next
+    nx <- suppressWarnings(as.numeric(x)); ny <- suppressWarnings(as.numeric(y))
+    if (identical(is.na(nx), is.na(x)) && identical(is.na(ny), is.na(y))) {
+      rel <- max(abs(nx - ny) / pmax(abs(nx), 1e-300), na.rm = TRUE)
+      if (!isTRUE(all.equal(nx, ny, tolerance = 1e-8))) { same <- FALSE; detail <- c(detail, sprintf("%s: %d rows differ, max rel diff %.2g", names(ra)[i], sum(x != y, na.rm = TRUE), rel)) }
+    } else { same <- FALSE; detail <- c(detail, sprintf("%s: %d rows differ (text)", names(ra)[i], sum(x != y | is.na(x) != is.na(y)))) }
+  }
+  data.frame(file = f, status = if (same) "equal (numeric tolerance 1e-8)" else "DIFFERENT", detail = paste(detail, collapse = " | "))
 }))
 utils::write.csv(cmp, file.path(RESULTS_DIR, "comparison_to_deposited.csv"), row.names = FALSE)
 say("Compared with results_deposited/clonality:"); print(table(cmp$status))
