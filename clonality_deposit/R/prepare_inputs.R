@@ -9,7 +9,8 @@
 ## Cell Ranger multi tag calls exist only for SR011178 (SR011038 was run without a [samples] section).
 ## For SR011178 they are used as a concordance check only (output/qc/polyclonal_hashtag_concordance.csv).
 ## Requires Seurat (Read10X_h5) and the filtered_feature_bc_matrix.h5 and all_contig_annotations.csv of the four libraries (GEO).
-## Run from the clonality_deposit/ folder: source("R/prepare_inputs.R")
+## Run by run_all_clonality.R with FROM_GEO <- TRUE (from the clonality_deposit/ folder). Writes to CLONALITY_INPUT (default input/);
+## run_all_clonality.R points it at results/clonality/input so the committed input/ is not overwritten and can be compared.
 
 suppressPackageStartupMessages({
   library(Seurat)
@@ -17,10 +18,12 @@ suppressPackageStartupMessages({
 })
 source("R/geo_files.R")
 
+in_root  <- if (exists("CLONALITY_INPUT")) CLONALITY_INPUT else "input"
+out_root <- if (exists("CLONALITY_OUT")) CLONALITY_OUT else file.path("..", "results", "clonality")
 cohorts <- tribble(
-  ~cohort,       ~core_dir,                     ~out_dir,          ~wt_hashtags,   # core_dir: Cell Ranger tag calls kept in the repo
-  "polyclonal",  "input/core/polyclonal_SR011178", "input/polyclonal", 1:4,    # Hashtag_C0301-C0304
-  "tclib",       "input/core/tclib_SR011038",      "input/tclib",      10:13   # Hashtag_C0310-C0313
+  ~cohort,       ~core_dir,                     ~out_dir,                         ~wt_hashtags,   # core_dir: Cell Ranger tag calls kept in the repo
+  "polyclonal",  "input/core/polyclonal_SR011178", file.path(in_root, "polyclonal"), 1:4,    # Hashtag_C0301-C0304
+  "tclib",       "input/core/tclib_SR011038",      file.path(in_root, "tclib"),      10:13   # Hashtag_C0310-C0313
 )
 
 hashtag_number <- function(x) as.integer(str_match(x, "^Hashtag(\\d+)_")[, 2])
@@ -69,7 +72,7 @@ if (all(file.exists(tag_files))) {
     read_csv(f, show_col_types = FALSE) |>
       transmute(barcode = cell_barcode, run_type = rt, cr_num_features = num_features,
                 cr_hashtag = as.integer(str_sub(feature_call, -2))))
-  dir.create("output/qc", recursive = TRUE, showWarnings = FALSE)
+  dir.create(file.path(out_root, "qc"), recursive = TRUE, showWarnings = FALSE)
   calls$polyclonal |>
     dplyr::select(barcode, run_type, max_umi_hashtag = hashtag_num) |>
     full_join(cr, by = c("barcode", "run_type")) |>
@@ -80,5 +83,5 @@ if (all(file.exists(tag_files))) {
            in_wt_cr = cr_status == "CR single call" & cr_hashtag %in% cohorts$wt_hashtags[[1]]) |>
     dplyr::count(run_type, cr_status, in_wt_max_umi, in_wt_cr,
                  same_hashtag = max_umi_hashtag == cr_hashtag, name = "barcodes") |>
-    write_csv("output/qc/polyclonal_hashtag_concordance.csv")
+    write_csv(file.path(out_root, "qc", "polyclonal_hashtag_concordance.csv"))
 }

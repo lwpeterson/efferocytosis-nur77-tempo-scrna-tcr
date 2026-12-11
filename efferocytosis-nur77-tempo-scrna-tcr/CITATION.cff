@@ -1,0 +1,14 @@
+abstract: 'Code and derived data for single-cell RNA and TCR sequencing of efferocytosis-responsive (Nur77-Tempo) CD4+ T cells: cell-state analysis and clonotype enrichment. Companion to "Efferocytosis supplies homeostatic self-antigens that tickle the regulatory T cell repertoire". Data: GEO GSE357870.'
+authors:
+- affiliation: Washington University School of Medicine
+  family-names: Peterson
+  given-names: Lance W
+cff-version: 1.2.0
+date-released: '2026-12-11'
+doi: 10.5281/zenodo.25080550
+license: MIT
+message: If you use this software, please cite it using the metadata from this file.
+repository-code: https://github.com/lwpeterson/efferocytosis-nur77-tempo-scrna-tcr
+title: 'lwpeterson/efferocytosis-nur77-tempo-scrna-tcr: v1.0.1-submission'
+type: software
+version: v1.0.1-submission

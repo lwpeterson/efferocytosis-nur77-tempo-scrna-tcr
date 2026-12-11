@@ -1,0 +1,34 @@
+# Reruns the clonality analysis on a clean GitHub runner from the committed inputs (clonality_deposit/input/) and fails if any table differs
+# from results_deposited/clonality/. Start it by hand: repository > Actions > "Reproduce clonality analysis" > Run workflow.
+name: Reproduce clonality analysis
+on:
+  workflow_dispatch:
+jobs:
+  clonality:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          r-version: '4.6.0'
+          use-public-rspm: true
+      - name: System libraries for the tidyverse
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libcurl4-openssl-dev libssl-dev libxml2-dev libfontconfig1-dev libharfbuzz-dev libfribidi-dev \
+            libfreetype6-dev libpng-dev libtiff5-dev libjpeg-dev libcairo2-dev
+      - name: Install the tidyverse
+        run: Rscript -e 'install.packages("tidyverse")'
+      - name: Run run_all_clonality.R
+        run: Rscript run_all_clonality.R
+      - name: Check that nothing differs from the submitted results
+        run: |
+          Rscript -e 'x <- read.csv("results/clonality/comparison_to_deposited.csv"); print(table(x$status)); bad <- x$file[x$status == "DIFFERENT"]; if (length(bad)) { print(bad); quit(status = 1) }'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: clonality-comparison
+          path: |
+            results/clonality/comparison_to_deposited.csv
+            results/clonality/sessionInfo.txt

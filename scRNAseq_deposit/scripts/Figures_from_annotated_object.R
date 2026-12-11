@@ -1,7 +1,7 @@
 # Figures, statistics and cell-type marker genes from the annotated object deposited in GEO (GSE357870).
-# Usage (from scRNAseq_deposit/): Rscript scripts/Figures_from_annotated_object.R [annotated_object.rds] [output_dir]
-#   default object: geo_data/GSE357870_Lance_SelectedExperiments_CD4_Annotated.rds, i.e. ../geo_data/ from scRNAseq_deposit/ (or the
-#   folder named by the environment variable GEO_DIR); 28,539 CD4 T cells, Cell.Types holds the final labels
+# Usage: Rscript run_all_scRNA.R   (repository root; calls this script), or Rscript scripts/Figures_from_annotated_object.R [annotated_object.rds] [output_dir]
+#   default object: geo_data/GSE357870_Lance_SelectedExperiments_CD4_Annotated.rds at the repository root (or the folder named by the
+#   environment variable GEO_DIR); 28,539 CD4 T cells, Cell.Types holds the final labels. Default output: results/scRNA/ (SCRNA_OUT).
 # Cells from the MHC-II-deficient condition are removed before the analysis. The plotting and statistics code is the figure
 # section of Manuscript.scRNA.R (step 5), unchanged; the marker-gene call (FindAllMarkers) is the one used for the cluster markers.
 # Packages: Seurat, dplyr, tidyr, ggplot2, ggrepel; the 'presto' package is optional and makes FindAllMarkers much faster.
@@ -13,9 +13,13 @@ library(ggplot2)
 library(ggrepel)
 
 args <- commandArgs(trailingOnly = TRUE)
-object_path <- if (length(args) >= 1) args[1] else file.path(Sys.getenv("GEO_DIR", unset = file.path("..", "geo_data")), "GSE357870_Lance_SelectedExperiments_CD4_Annotated.rds")
-out_dir <- if (length(args) >= 2) args[2] else "results"
-dir.create(out_dir, showWarnings = FALSE)
+root <- if (exists("ROOT")) ROOT else {   # repository root: set by run_all_scRNA.R, else two levels above this script
+  f <- gsub("~+~", " ", sub("^--file=", "", grep("^--file=", commandArgs(FALSE), value = TRUE)), fixed = TRUE)
+  normalizePath(if (length(f)) file.path(dirname(normalizePath(f[1])), "..", "..") else file.path(getwd(), ".."))
+}
+object_path <- if (length(args) >= 1) args[1] else file.path(Sys.getenv("GEO_DIR", unset = file.path(root, "geo_data")), "GSE357870_Lance_SelectedExperiments_CD4_Annotated.rds")
+out_dir <- if (length(args) >= 2) args[2] else Sys.getenv("SCRNA_OUT", unset = file.path(root, "results", "scRNA"))
+dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
 set.seed(42)
 
 obj <- readRDS(object_path)
@@ -86,14 +90,14 @@ projection <- function(experiment, total_key, tempo_key, filename) {
   save_plot(p, filename, 9, 4)
 }
 projection("SR011178", "effero_wt_total", "effero_wt_tempo", "Fig4d.Effero.UMAP.pdf")
-projection("SR011178", "bmdc_wt_total", "bmdc_wt_tempo", "SuppFig4b.BMDC.UMAP.pdf")
-projection("SR011038", "tclib_effero_wt_total", "tclib_effero_wt_tempo", "SuppFig5b.Tclib.UMAP.pdf")
+projection("SR011178", "bmdc_wt_total", "bmdc_wt_tempo", "ExtData4b.BMDC.UMAP.pdf")
+projection("SR011038", "tclib_effero_wt_total", "tclib_effero_wt_tempo", "ExtData5b.Tclib.UMAP.pdf")
 highlight <- meta %>% mutate(facet_type = factor(Cell.Types, levels = names(marker_sets)))
 p <- ggplot() +
   geom_point(data = select(meta, UMAP_1, UMAP_2), aes(UMAP_1, UMAP_2), color = "grey87", size = 0.1) +
   geom_point(data = highlight, aes(UMAP_1, UMAP_2, color = Cell.Types), size = 0.2, alpha = 0.8) +
   facet_wrap(~facet_type, ncol = 4) + scale_color_manual(values = palette) + coord_equal() + umap_style
-save_plot(p, "SuppFig4a.UMAP.ByCellType.pdf", 12, 8)
+save_plot(p, "ExtData4a.UMAP.ByCellType.pdf", 12, 8)
 
 # Frequencies use each sorted mouse sample as the denominator; mice are paired within experiment.
 fractions <- crossing(sample_id = unique(meta$sample_id), Cell.Types = cell_types) %>%
@@ -137,8 +141,8 @@ bar_panel <- function(experiment, total_key, tempo_key, panel, filename) {
   save_plot(p, filename, 7.5, 4.5)
 }
 bar_panel("SR011178", "effero_wt_total", "effero_wt_tempo", "Fig4e", "Fig4e.Effero.CellTypePercent.pdf")
-bar_panel("SR011178", "bmdc_wt_total", "bmdc_wt_tempo", "SuppFig4d", "SuppFig4d.BMDC.CellTypePercent.pdf")
-bar_panel("SR011038", "tclib_effero_wt_total", "tclib_effero_wt_tempo", "SuppFig5c", "SuppFig5c.Tclib.CellTypePercent.pdf")
+bar_panel("SR011178", "bmdc_wt_total", "bmdc_wt_tempo", "ExtData4d", "ExtData4d.BMDC.CellTypePercent.pdf")
+bar_panel("SR011038", "tclib_effero_wt_total", "tclib_effero_wt_tempo", "ExtData5c", "ExtData5c.Tclib.CellTypePercent.pdf")
 stacked <- fractions %>% filter(experiment_accession == "SR011178") %>%
   mutate(condition = factor(condition_key,
     levels = c("bmdc_wt_total", "bmdc_wt_tempo", "effero_wt_total", "effero_wt_tempo"),
@@ -149,7 +153,7 @@ p <- ggplot(stacked, aes(mouse, percent, fill = Cell.Types)) + geom_col(width = 
   scale_y_continuous(limits = c(0, 100), expand = c(0, 0)) +
   labs(x = "Mouse", y = "% of sorted population", fill = "Cell type") + theme_classic(base_size = 10) +
   theme(panel.spacing.x = grid::unit(0.4, "lines"), strip.text = element_text(face = "bold"))
-save_plot(p, "SuppFig4c.CellTypePercent.ByMouse.pdf", 9, 4)
+save_plot(p, "ExtData4c.CellTypePercent.ByMouse.pdf", 9, 4)
 
 # Package versions and R session information.
 session <- sessionInfo()

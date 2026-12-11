@@ -1,0 +1,15 @@
+[gene-expression]
+reference,/storage1/fs1/gtac-mgi/Active/Bioinformatics_reference/software_data/cellranger/refdata-gex-mm10-2020-A
+create-bam,false
+
+[feature]
+reference,/storage1/fs1/gtac-mgi/Active/Bioinformatics_reference/software_data/cellranger/cellranger_FBC_LIB_files/SR011038_Peterson_feature_reference.csv
+
+[vdj]
+reference,/storage1/fs1/gtac-mgi/Active/Bioinformatics_reference/software_data/cellranger/refdata-cellranger-vdj-GRCm38-alts-ensembl-7.0.0
+
+[libraries]
+fastq_id,fastqs,lanes,feature_types,subsample_rate
+Tclib_Seq_Bulk-FBC,/storage1/fs1/gtac-mgi/Active/Bioinformatics_analysis/tenx/SR011038_peterson_vdj_multi/SR011038_FASTQ/outs/fastq_path/fbc,any,Antibody Capture,
+Tclib_Seq_Bulk,/storage1/fs1/gtac-mgi/Active/Bioinformatics_analysis/tenx/SR011038_peterson_vdj_multi/SR011038_FASTQ/outs/fastq_path/gex,any,Gene Expression,
+Tclib_Seq_Bulk-TCR,/storage1/fs1/gtac-mgi/Active/Bioinformatics_analysis/tenx/SR011038_peterson_vdj_multi/SR011038_FASTQ/outs/fastq_path/vdj,any,VDJ-T,

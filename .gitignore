@@ -10,3 +10,6 @@ geo_deposit/
 # Files downloaded from GEO (GSE357870) are saved in geo_data/ and are not committed
 geo_data/*
 !geo_data/README.md
+
+# written by run_all_clonality.R / run_all_scRNA.R
+/results/
