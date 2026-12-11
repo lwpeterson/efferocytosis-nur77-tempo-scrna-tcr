@@ -201,13 +201,3 @@ in the numerator, +1 cell in the denominator), and the mean across the four mice
 one-tailed paired t-test across the four mice tested tempo+ > bulk, with Benjamini-Hochberg correction
 across testable clonotypes within each analysis. The four hashtag-defined samples are the replicates, and cells were not pooled
 across samples for inference.
-
-**Limitations.** Four samples per condition (pooled groups in polyclonal), so the paired test is underpowered; the smallest exact Wilcoxon
-p-value is 0.125, and no nonparametric result is reported. In Tclib, sharing reflects the TRA chain alone,
-and the fixed Vβ6 β-chain background and convergent recombination can produce sharing without shared
-receptors. Polyclonal TRA+TRB sharing is almost absent. Bulk and tempo+ are separate 10x libraries, so
-condition is confounded with library.
-
-## License and citation
-
-[License placeholder.] [Citation placeholder.]
