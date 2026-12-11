@@ -23,11 +23,6 @@ Rscript scripts/Figures_from_annotated_object.R
 run from `scRNAseq_deposit/`, with the object saved in `geo_data/` at the repository root (or in the folder named by `GEO_DIR`);
 the object path and the output folder can also be given as arguments.
 
-It takes about a minute (the `presto` package, if installed, speeds up the marker step). The outputs in `results/` were made this
-way (R 4.6.0, Seurat 5.5.0, ggplot2 4.0.3; see `results/SessionInfo.txt`). For the efferocytic samples the cell-type percentages
-(Tempo / Total) are EarlyActivation 42.1 / 1.2, IFNResponse 13.1 / 52.4, Naive 30.3 / 38.2, Treg 4.8 / 2.5; EarlyActivation is
-the only cell type significant after Holm-Sidak adjustment (adjusted p = 0.0004).
-
 `results/Cell.Type.Markers.csv` (positive markers per cell type; `FindAllMarkers`, Wilcoxon, min.pct 0.1, log2FC threshold 0.1,
 wild-type cells) is the table of differentially expressed genes of the annotated cell types.
 
@@ -79,4 +74,4 @@ TCR enrichment and flow-cytometry panels are analysed separately.
 
 ## Citation
 
-GEO accession: GSE357870. Zenodo DOI, license and citation placeholders: see the top-level README.
+GEO accession: GSE357870. Code archive, license and citation: see the top-level README.
