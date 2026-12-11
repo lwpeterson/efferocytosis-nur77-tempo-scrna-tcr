@@ -1,4 +1,4 @@
-abstract: <p>initial copy for deposition</p>
+abstract: 'Code, derived inputs and results for single-cell RNA and TCR sequencing of CD4+ T cells responding to efferocytosis, identified with the Nur77-Tempo-blue reporter. The package contains the Cell Ranger-based processing and cell-type annotation of the 10x scRNA-seq data (hashtag-demultiplexed samples), the TCR clonality analysis of reporter-positive and bulk CD4+ T cells, and the scripts and outputs for Fig. 4 and Extended Data Figs. 4-5 of "Efferocytosis supplies homeostatic self-antigens that tickle the regulatory T cell repertoire". Raw sequencing data and Cell Ranger outputs are in GEO (GSE357870).'
 authors:
 - affiliation: Washington University School of Medicine
   family-names: Peterson
@@ -7,9 +7,9 @@ cff-version: 1.2.0
 date-released: '2026-12-11'
 doi: 10.5281/zenodo.25080550
 license:
-- cc-by-4.0
+- mit
 message: If you use this software, please cite it using the metadata from this file.
 repository-code: https://github.com/lwpeterson/efferocytosis-nur77-tempo-scrna-tcr
-title: 'lwpeterson/efferocytosis-nur77-tempo-scrna-tcr: v1.0.0-submission'
+title: 'lwpeterson/efferocytosis-nur77-tempo-scrna-tcr: v1.0.1-submission'
 type: software
-version: v1.0.0
+version: v1.0.1-submission
