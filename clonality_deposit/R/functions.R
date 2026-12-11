@@ -118,7 +118,8 @@ enrich_table <- function(clones, totals) {
 
   wide |>
     # clonotype is the final tie-break (byte order, .locale = "C") so that the row order and clone_id do not depend on the machine's locale
-    arrange(is.na(FDR_one_tailed), FDR_one_tailed, dplyr::desc(mean_log2fc), clonotype, .locale = "C") |>
+    # mean_log2fc is rounded for sorting: values that are equal in exact arithmetic differ in the last bits between platforms
+    arrange(is.na(FDR_one_tailed), signif(FDR_one_tailed, 10), dplyr::desc(signif(mean_log2fc, 8)), clonotype, .locale = "C") |>
     mutate(clone_id = sprintf("C%03d", row_number())) |>
     dplyr::select(clone_id, clonotype, testable, tempo_cells, bulk_cells, n_tempo_mice, n_bulk_mice,
            mean_log2fc, p_one_tailed, FDR_one_tailed, neglog10_FDR_one_tailed, starts_with("pct_"))
